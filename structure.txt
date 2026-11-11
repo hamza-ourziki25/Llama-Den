@@ -1,0 +1,14 @@
+ollama-chat/
+├── backend/
+│   └── app.py                  # Flask server (backend)
+├── frontend/
+│   ├── history.html            # chat history page
+│   ├── markdown.js             # markdown desgin
+│   ├── history.js              # history page logic
+│   ├── index.html              # main frontend page
+│   ├── script.js               # main frontend logic
+│   ├── storage.js              # local storage helpers
+│   └── style.css               # frontend styling
+├── requirements.txt            # Python packages
+└── venv/                       # virtual environment 
+└── README.md                   # README file
