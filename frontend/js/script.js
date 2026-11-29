@@ -98,15 +98,24 @@ form.addEventListener("submit", async (e) => {
   let reply = "";
 
   try {
+    const { provider, model } = ModelPicker.get();
     const res = await fetch("/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // the server only needs role + content
       body: JSON.stringify({
+        provider,
+        model,
+        // the server only needs role + content
         messages: current.messages.map(({ role, content }) => ({ role, content }))
       })
     });
-    if (!res.ok) throw new Error("Bad response");
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const err = new Error(data.error || "Bad response");
+      err.fromServer = true;
+      throw err;
+    }
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -120,7 +129,9 @@ form.addEventListener("submit", async (e) => {
     current.messages.push({ role: "assistant", content: reply, time: Date.now() });
   } catch (err) {
     botDiv.classList.add("error");
-    botDiv.textContent = "Couldn't reach the server. Check that it's running and try again.";
+    botDiv.textContent = err.fromServer
+      ? err.message
+      : "Couldn't reach the server. Check that it's running and try again.";
     current.messages.pop(); // drop the unanswered user message
   }
 

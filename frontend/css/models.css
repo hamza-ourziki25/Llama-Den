@@ -1,0 +1,133 @@
+.model-picker { position: relative; }
+
+.model-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  cursor: pointer;
+}
+.model-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.model-btn svg { flex: none; transition: transform .15s; }
+.model-picker.open .model-btn svg { transform: rotate(180deg); }
+
+/* the menu: providers on the left, models of the hovered provider on the right */
+.model-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 460px;
+  max-height: 340px;
+  background: #131d21;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  z-index: 50;
+}
+.model-picker.open .model-menu { display: flex; }
+
+.mp-providers {
+  flex: none;
+  width: 150px;
+  padding: 8px;
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.mp-providers::-webkit-scrollbar { display: none; }
+
+.mp-models {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .2) transparent;
+}
+
+.mp-provider,
+.mp-model {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .92rem;
+  text-align: left;
+  cursor: pointer;
+}
+.mp-provider:hover,
+.mp-provider.active,
+.mp-model:hover { background: rgba(255, 255, 255, .07); }
+
+.mp-provider.current .mp-pname::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #4de0c4;
+}
+.mp-count { opacity: .5; font-size: .8rem; }
+
+.mp-mname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-model.selected { background: rgba(77, 224, 196, .12); }
+
+.mp-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+.mp-badge.free    { background: rgba(77, 224, 196, .15); color: #4de0c4; }
+.mp-badge.limited { background: rgba(255, 190, 70, .15); color: #ffbe46; }
+
+.mp-empty { padding: 14px; opacity: .6; font-size: .9rem; }
+
+@media (max-width: 600px) {
+  .model-picker { position: static; }
+  .model-menu {
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+  .mp-providers { width: 120px; }
+}
+/* the header (and its dropdown) must sit above the chat panel */
+.top {
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+}
+
+.chat {
+  position: relative;
+  z-index: 1;
+}
+
+/* fully solid, so the chat never shows through */
+.model-menu {
+  background: #131d21;
+  backdrop-filter: none;
+  z-index: 100;
+}

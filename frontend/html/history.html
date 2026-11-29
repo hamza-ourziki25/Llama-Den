@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>History · Local Llama Chat</title>
+  <title>History · Llama Den</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Sora:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/history.css">
 </head>
 <body>
   <div class="glow" aria-hidden="true"></div>
@@ -22,20 +23,25 @@
         </div>
       </div>
       <div class="actions">
-        <button class="ghost danger" id="clear-all" type="button" hidden>Delete all</button>
-        <a class="ghost" href="index.html">Back to chat</a>
+        <a class="ghost" href="/">Back to chat</a>
+        <button class="ghost" id="clearAll" type="button">Delete all</button>
       </div>
     </header>
 
-    <div class="search" id="search-wrap">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search your chats..." autocomplete="off" aria-label="Search chats">
-    </div>
-
-    <section class="panel" id="list" aria-live="polite"></section>
+    <section class="history-list" id="list"></section>
   </main>
 
-  <script src="storage.js"></script>
-  <script src="history.js"></script>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <h2 id="mTitle">Delete chat?</h2>
+      <p id="mText"></p>
+      <div class="modal-actions">
+        <button class="ghost" id="mCancel" type="button">Cancel</button>
+        <button class="ghost danger" id="mConfirm" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/history.js"></script>
 </body>
 </html>
