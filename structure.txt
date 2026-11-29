@@ -1,14 +1,37 @@
 ollama-chat/
 ├── backend/
-│   └── app.py                  # Flask server (backend)
+│   ├── app.py                      # Flask server: pages, /models and /chat
+│   ├── .env                        # your API keys (not committed)
+│   └── .env.example                # template for .env
 ├── frontend/
-│   ├── history.html            # chat history page
-│   ├── markdown.js             # markdown desgin
-│   ├── history.js              # history page logic
-│   ├── index.html              # main frontend page
-│   ├── script.js               # main frontend logic
-│   ├── storage.js              # local storage helpers
-│   └── style.css               # frontend styling
-├── requirements.txt            # Python packages
-└── venv/                       # virtual environment 
-└── README.md                   # README file
+│   ├── html/
+│   │   ├── index.html              # main chat page
+│   │   └── history.html            # chat history page
+│   ├── css/
+│   │   ├── style.css               # shared styling
+│   │   ├── models.css              # model picker styling
+│   │   └── history.css             # history page and confirm popup styling
+│   └── js/
+│       ├── storage.js              # local storage helpers
+│       ├── markdown.js             # markdown design
+│       ├── models.js               # model picker (providers and models menu)
+│       ├── script.js               # main chat logic
+│       └── history.js              # history page logic
+├── test_models/
+│   ├── list_models.py              # step 1: list all models for each API key
+│   ├── filter_models.py            # step 2: test which models you can really use
+│   ├── build_models.py             # step 3: build a clean models.json
+│   ├── fix_free.py                 # step 4: fix the free flag, write models_free.json
+│   ├── models_free.json            # free models, read by the backend
+│   ├── models.json                 # generated (all usable models)
+│   ├── all_models.json             # generated (full raw list)
+│   └── working_models.json         # generated (test results)
+├── docker/
+│   ├── Dockerfile                  # image for the Flask app
+│   ├── Dockerfile.dockerignore     # files kept out of the image
+│   └── docker-compose.yml          # runs the app (Ollama stays on your computer)
+├── requirements.txt                # Python packages
+├── .gitignore                      # ignores .env, venv, caches
+├── structure.txt                   # this tree
+├── README.md                       # README file
+└── venv/                           # virtual environment (not committed)
