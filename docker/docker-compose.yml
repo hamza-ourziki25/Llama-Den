@@ -1,15 +1,20 @@
-# name: llama-den
+name: llama-den
 
-# services:
-#   web:
-#     build:
-#       context: ..                      # project root
-#       dockerfile: docker/Dockerfile
-#     ports:
-#       - "5000:5000"
-#     environment:
-#       OLLAMA_URL: http://ollama:11434
-#      # the model is stored here
-
-# volumes:
-#   ollama_data:
+services:
+  web:
+    build:
+      context: ..                  # project root
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../backend/.env                    # API keys (the .env file is never copied into the image)
+    environment:
+      # Ollama runs on your computer, not in Docker
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux, harmless on Windows/Mac
+    volumes:
+      # edit models_free.json without rebuilding the image
+      - ../test_models:/app/test_models:ro
+    restart: unless-stopped

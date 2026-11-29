@@ -13,6 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Keep the same layout as the project: /app/backend and /app/frontend
 COPY backend/ backend/
 COPY frontend/ frontend/
+COPY test_models/models_free.json test_models/models_free.json
 
 RUN useradd --create-home appuser && chown -R appuser /app
 USER appuser
