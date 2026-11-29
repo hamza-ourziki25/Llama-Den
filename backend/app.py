@@ -1,18 +1,19 @@
+import os
 import json
 import requests
 from flask import Flask, request, Response, send_from_directory
-from flask_cors import CORS
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/chat"
 MODEL = "llama3.2:1b"
-FRONTEND_DIR = "../frontend"
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
-CORS(app)
+
 
 @app.get("/")
 def index():
     return send_from_directory(FRONTEND_DIR, "index.html")
+
 
 @app.post("/chat")
 def chat():
@@ -31,5 +32,6 @@ def chat():
 
     return Response(generate(), mimetype="text/plain")
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000)

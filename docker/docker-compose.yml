@@ -1,0 +1,15 @@
+# name: llama-den
+
+# services:
+#   web:
+#     build:
+#       context: ..                      # project root
+#       dockerfile: docker/Dockerfile
+#     ports:
+#       - "5000:5000"
+#     environment:
+#       OLLAMA_URL: http://ollama:11434
+#      # the model is stored here
+
+# volumes:
+#   ollama_data:

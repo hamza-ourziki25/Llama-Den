@@ -375,3 +375,31 @@ h1 {
   overflow-x: auto;
 }
 .bot pre code { background: none; padding: 0; font-size: .85rem; }
+.composer textarea {
+  flex: 1;
+  resize: none;
+  height: auto;
+  min-height: 0;
+  max-height: 5.5em;          /* about 3 lines, JS sets the exact value */
+  overflow-y: auto;           /* still scrolls inside, but invisible */
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* old Edge */
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+  padding: 10px 0;
+  margin: 0;
+}
+.composer textarea::-webkit-scrollbar { display: none; }  /* Chrome, Safari */
+
+/* a full pill looks bad when the box grows, so use a softer radius */
+.composer {
+  align-items: center;      /* send button stays at the bottom */
+  border-radius: 28px;
+}
+.composer textarea {
+  align-self: center;
+}

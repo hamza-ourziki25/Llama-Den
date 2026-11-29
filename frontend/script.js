@@ -9,8 +9,27 @@ const orb = document.getElementById("orb");
 // The chat on screen. Stays in memory until the first message, then it is saved.
 let current = null;
 
-function scrollToBottom(smooth = true) {
-  chatEl.scrollTo({ top: chatEl.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+// Auto-follow only while the user is near the bottom
+let stickToBottom = true;
+
+chatEl.addEventListener("scroll", () => {
+  stickToBottom = chatEl.scrollHeight - chatEl.scrollTop - chatEl.clientHeight < 80;
+});
+
+function scrollToBottom(force = false) {
+  if (force || stickToBottom) {
+    chatEl.scrollTop = chatEl.scrollHeight;
+    stickToBottom = true;
+  }
+}
+
+function autoResize() {
+  input.style.height = "auto";
+  const cs = getComputedStyle(input);
+  const line = parseFloat(cs.lineHeight);
+  const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const max = line * 3 + pad;                       // exactly 3 lines
+  input.style.height = Math.min(input.scrollHeight, max) + "px";
 }
 
 function addMsg(text, cls, animate = true) {
@@ -20,7 +39,7 @@ function addMsg(text, cls, animate = true) {
   if (cls === "bot") d.innerHTML = renderMarkdown(text);
   else d.textContent = text;
   chatEl.appendChild(d);
-  scrollToBottom(animate);
+  scrollToBottom(true);
   return d;
 }
 
@@ -53,7 +72,7 @@ function openChat(chat) {
   chat.messages.forEach((m) =>
     addMsg(m.content, m.role === "user" ? "user" : "bot", false)
   );
-  scrollToBottom(false);
+  scrollToBottom(true);
 }
 
 // Persist the current chat (only once it has messages)
@@ -68,6 +87,7 @@ form.addEventListener("submit", async (e) => {
   const text = input.value.trim();
   if (!text) return;
   input.value = "";
+  autoResize();
   setBusy(true);
 
   addMsg(text, "user");
@@ -95,7 +115,7 @@ form.addEventListener("submit", async (e) => {
       if (done) break;
       reply += decoder.decode(value, { stream: true });
       botDiv.innerHTML = renderMarkdown(reply);
-      chatEl.scrollTop = chatEl.scrollHeight;
+      scrollToBottom(); // only follows if you're at the bottom
     }
     current.messages.push({ role: "assistant", content: reply, time: Date.now() });
   } catch (err) {
@@ -107,6 +127,16 @@ form.addEventListener("submit", async (e) => {
   persist();
   setBusy(false);
   input.focus();
+});
+
+// Textarea: auto-grow, Enter = send, Shift+Enter = new line
+input.addEventListener("input", autoResize);
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    if (sendBtn.disabled || !input.value.trim()) return; // busy or empty
+    form.requestSubmit();
+  }
 });
 
 clearBtn.addEventListener("click", () => {
